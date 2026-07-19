@@ -1,9 +1,7 @@
-from fastapi import APIRouter, BackgroundTasks
-import asyncio
-
+from fastapi import APIRouter
 
 from legacy_client import get_user_todos_sync
-from schemas import Response
+from schemas import Response, Ping
 from storage import storage
 from service import start_report_generation
 
@@ -28,6 +26,6 @@ async def get_job_status(job_id : str):
     )
     return response
 
-@router.get("/ping", response_model=Response)
+@router.get("/ping", response_model=Ping)
 async def ping():
-    return Response(status="ok")
+    return Ping(status="ok")

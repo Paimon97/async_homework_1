@@ -17,8 +17,10 @@ async def get_todos_from_legacy(user_id: int) -> Dict[str, Any]:
     return result
 
 async def create_report(job_id: str, user_id: int) -> None:
-    user_data = await get_user_data(user_id)
-    todos_data = await get_todos_from_legacy(user_id)
+    user_data, todos_data = await asyncio.gather(
+        get_user_data(user_id),
+        get_todos_from_legacy(user_id),
+    )
 
     todos_items = todos_data.get("todos", [])
     total_todos = len(todos_items)
